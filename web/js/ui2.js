@@ -112,7 +112,7 @@ function openVideo(id){ const tp=tizenPkg(), u="https://www.youtube.com/watch?v=
 let focused=null, curPage="home", homeDirty=false;
 const visible=el=>{ if(!el||!el.offsetParent&&el.tagName!=="BODY") return false; const r=el.getBoundingClientRect(); return r.width>0&&r.height>0 };
 function focusables(){ const box=$("dlg").classList.contains("on")?$("dbox"):document; return [].slice.call(box.querySelectorAll(".f")).filter(e=>visible(e)&&(box!==document||!e.closest("#dlg"))&&(e.closest(".page")?e.closest(".page").classList.contains("on"):true)) }
-function focus(el){ if(!el) return; if(focused) focused.classList.remove("focus"); focused=el; el.classList.add("focus");
+function focus(el){ if(!el) return; if(focused) focused.classList.remove("focus"); focused=el; el.classList.add("focus"); document.body.classList.toggle("attop",!!el.closest("#tabs"));
   if(el.tagName==="INPUT") el.focus(); else if(document.activeElement&&document.activeElement.blur) document.activeElement.blur();
   const sc=el.closest(".scroll,#dbox"); if(sc){ const r=el.getBoundingClientRect(), s=sc.getBoundingClientRect(), padY=innerHeight*0.08;
     if(r.top<s.top+padY) sc.scrollTop-=(s.top+padY-r.top); else if(r.bottom>s.bottom-padY) sc.scrollTop+=(r.bottom-(s.bottom-padY)) }

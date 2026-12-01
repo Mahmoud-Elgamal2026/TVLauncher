@@ -90,3 +90,21 @@ html[dir=ltr] .kv b{margin-left:1vw}
 html[dir=rtl] .kv b{margin-right:1vw}
 .cbm .mmid{margin:0 .6vw}
 #bg.img{background-size:cover;background-position:center}
+
+/* ===== Apple TV look: calm colours, big rounded cards, names only on focus, lift instead of a ring, tabs only when you go up ===== */
+:root{--acc:#fff;--card:rgba(255,255,255,.07);--card2:rgba(255,255,255,.12)}
+#bg{background:radial-gradient(120% 90% at 50% 0%,#1c2333 0%,#0d1018 60%,#07080c 100%)}
+.f.focus{box-shadow:0 1.6vh 3.2vh rgba(0,0,0,.55);transform:scale(1.08) translateY(-.6vh)}
+.btn.f.focus,.chip.f.focus,.tab.f.focus{box-shadow:none;background:#fff;color:#111;transform:scale(1.04)}
+#tabs{opacity:0;transition:opacity .2s}body.attop #tabs{opacity:1}
+.tab.on{background:rgba(255,255,255,.16);color:#fff}
+.app{width:16.4vw;height:10.6vw;padding:0;justify-content:center;background:rgba(255,255,255,.09);border-radius:1.8vh;position:relative}
+.app img,.app .noicon{width:5.4vw;height:5.4vw;margin:0}
+.app span{position:absolute;top:100%;left:0;right:0;margin-top:.9vh;opacity:0;font-size:1.8vh;transition:opacity .15s;max-height:none}
+.app.focus span{opacity:1}
+.row,.grid{padding-bottom:4.4vh}.row>.f,.grid>.f{margin:0 .8vw 4.6vh}
+.app em{display:none}
+.combo.focus{transform:none;box-shadow:0 0 0 .3vh rgba(255,255,255,.6)}
+.cbcell{background:rgba(0,0,0,.35)}
+h2{color:rgba(255,255,255,.55);font-weight:500}
+.mcard.f.focus,.tcard.f.focus,.vid.f.focus,.srow .f.focus{transform:scale(1.04)}
