@@ -505,11 +505,12 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public String userApps() {
             JSONArray arr = new JSONArray(); PackageManager pm = getPackageManager();
-            for (ApplicationInfo a : pm.getInstalledApplications(0)) {
+            java.util.List<ApplicationInfo> all; try { all = pm.getInstalledApplications(0); } catch (Throwable t) { return "[]"; } // too many apps can overflow the binder: return nothing rather than crash
+            for (ApplicationInfo a : all) {
                 if ((a.flags & ApplicationInfo.FLAG_SYSTEM) != 0 || a.packageName.equals(getPackageName())) continue;
                 try { PackageInfo pi = pm.getPackageInfo(a.packageName, 0); File f = new File(a.sourceDir);
                     arr.put(new JSONObject().put("pkg", a.packageName).put("name", String.valueOf(pm.getApplicationLabel(a))).put("ver", pi.versionCode).put("size", f.length())
-                        .put("split", a.splitSourceDirs != null && a.splitSourceDirs.length > 0)); } catch (Exception ignored) {}
+                        .put("split", a.splitSourceDirs != null && a.splitSourceDirs.length > 0)); } catch (Throwable ignored) {}
             }
             return arr.toString();
         }

@@ -96,7 +96,8 @@ function allApps(){ if(appsCache) return appsCache; let l=[]; try{ l=JSON.parse(
   appsCache=l.filter(a=>a.pkg!==NA_PKG).sort((a,b)=>String(a.name).localeCompare(String(b.name),"ar")); return appsCache }
 const DEMO_APPS=[{pkg:"tizen",name:"TizenTube"},{pkg:"ostora",name:"Ostora TV"},{pkg:"a.chrome",name:"Browser"},{pkg:"a.set",name:"Settings"},{pkg:"a.files",name:"Files"},{pkg:"a.play",name:"Play Store"}];
 const byPkg=p=>allApps().find(a=>a.pkg===p);
-const userPkgs=()=>{ try{ return JSON.parse(nat("userApps")||"[]") }catch(e){ return [] } };
+// asking Android for every installed app is slow on a 1 GB box: ask once, reuse it for 15 s
+let upC=null, upAt=0; const userPkgs=()=>{ if(upC&&Date.now()-upAt<15000) return upC; try{ upC=JSON.parse(nat("userApps")||"[]") }catch(e){ upC=[] } upAt=Date.now(); return upC };
 const hasPkg=p=>!!p&&(NA?!!nat("hasPkg",p):!!byPkg(p));
 window.onAppsChanged=()=>{ appsCache=null; if(curPage==="home") renderHome() };
 const KEEP_RX=/^(moe\.shizuku|com\.android\.(systemui|inputmethod|providers)|com\.google\.android\.(inputmethod|gms)|android$)/;

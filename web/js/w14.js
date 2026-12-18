@@ -7,7 +7,8 @@ Object.assign(DEF,{myApps:[],maAuto:true});
 const maList=()=>{ const mine=(S.myApps||[]).filter(a=>a&&a.url&&!MA_BUILTIN.some(b=>b.pkg&&b.pkg===a.pkg||b.name.toLowerCase()===String(a.name).toLowerCase()||b.url===a.url));
   // order: Shizuku first (it makes the rest silent), then your apps, then GitHub ones, the Play Store one last
   return mine.concat(MA_BUILTIN) };
-const userPkgs=()=>{ try{ return JSON.parse(nat("userApps")||"[]") }catch(e){ return [] } };
+// asking Android for every installed app is slow on a 1 GB box: ask once, reuse it for 15 s
+let upC=null, upAt=0; const userPkgs=()=>{ if(upC&&Date.now()-upAt<15000) return upC; try{ upC=JSON.parse(nat("userApps")||"[]") }catch(e){ upC=[] } upAt=Date.now(); return upC };
 // installed? its package (or the package we learned last time), or an installed app with the same name
 const maHas=a=>(a.pkg&&!!nat("hasPkg",a.pkg))||(S.maPkgs&&S.maPkgs[a.name]&&!!nat("hasPkg",S.maPkgs[a.name]))||(()=>{ const n=String(a.name||"").toLowerCase().replace(/\s+/g,"");
     return n.length>2&&n!=="app"&&userPkgs().some(x=>{ const m=String(x.name||"").toLowerCase().replace(/\s+/g,""); return m===n||m.indexOf(n)>=0||n.indexOf(m)>=0&&m.length>3 }) })()||(()=>{ try{ const n=String(a.name).toLowerCase(); return n!=="app"&&visibleApps().some(x=>appName(x).toLowerCase()===n) }catch(e){ return false } })();
