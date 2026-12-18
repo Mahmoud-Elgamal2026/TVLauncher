@@ -24,7 +24,7 @@ const _onBgLite=window.onBg; window.onBg=function(b){ _onBgLite.apply(this,argum
 // ---- opening an app closes every other app you opened (they keep their data/settings); on/off in Settings ⚡
 Object.assign(DEF,{closeOthers:true});
 Object.assign(T.ar,{coLabel:"لما أفتح أي تطبيق، اقفل الباقي لوحده"}); Object.assign(T.en,{coLabel:"When I open an app, close the others"});
-const CO_KEEP=/^(moe\.shizuku|com\.android\.(systemui|inputmethod|providers)|com\.google\.android\.(inputmethod|gms)|android$)/;
+const CO_KEEP=/^(moe\.shizuku|com\.android\.(systemui|inputmethod|providers|packageinstaller|vending)|com\.google\.android\.(inputmethod|gms|packageinstaller)|android$)|settings/i; // the box's Settings, the installer and the Play Store are never auto-closed
 launch=(function(prev){ return function(pkg){
   const r=prev.apply(this,arguments); // the app starts first; the clean-up of the others happens after, so opening isn't slowed down
   if(S.closeOthers) setTimeout(()=>{ const mine=[].concat(typeof openedApps!=="undefined"?openedApps:[],S.recent||[]).filter((p,i,a)=>a.indexOf(p)===i);

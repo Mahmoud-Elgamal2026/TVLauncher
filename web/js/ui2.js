@@ -100,7 +100,7 @@ const byPkg=p=>allApps().find(a=>a.pkg===p);
 let upC=null, upAt=0; const userPkgs=()=>{ if(upC&&Date.now()-upAt<15000) return upC; try{ upC=JSON.parse(nat("userApps")||"[]") }catch(e){ upC=[] } upAt=Date.now(); return upC };
 const hasPkg=p=>!!p&&(NA?!!nat("hasPkg",p):!!byPkg(p));
 window.onAppsChanged=()=>{ appsCache=null; if(curPage==="home") renderHome() };
-const KEEP_RX=/^(moe\.shizuku|com\.android\.(systemui|inputmethod|providers)|com\.google\.android\.(inputmethod|gms)|android$)/;
+const KEEP_RX=/^(moe\.shizuku|com\.android\.(systemui|inputmethod|providers|packageinstaller|vending)|com\.google\.android\.(inputmethod|gms|packageinstaller)|android$)|settings/i; // the box's Settings, the installer and the Play Store are never auto-closed
 function launch(pkg){ if(!pkg) return; if(NA&&!nat("launch",pkg)){ toast(L("notInst")); return }
   S.recent=[pkg].concat(S.recent.filter(p=>p!==pkg)).slice(0,10); homeDirty=true;
   if(S.closeOthers) setTimeout(()=>{ const favs=S.favs; allApps().map(a=>a.pkg).filter(p=>p!==pkg&&favs.indexOf(p)<0&&!KEEP_RX.test(p)).forEach(p=>nat("closeApp",p)) },2500) }
